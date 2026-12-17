@@ -1,0 +1,152 @@
+// use prisma-8
+
+enum CreditTransactionType {
+  @@type("pg/text@1")
+  allowance
+  generation
+  refund
+  topup
+}
+
+enum MessageRole {
+  @@type("pg/text@1")
+  user
+  assistant
+}
+
+enum GenerationStatus {
+  @@type("pg/text@1")
+  queued
+  running
+  succeeded
+  failed
+}
+
+enum GenerationType {
+  @@type("pg/text@1")
+  generate
+  refine
+  edit
+  fill
+  background
+  remove
+}
+
+model User {
+  id        String   @id
+  createdAt DateTime @default(now())
+
+  chats              Chat[]
+  creditTransactions CreditTransaction[]
+  generations        Generation[]
+  assets             Asset[]
+}
+
+model CreditTransaction {
+  id           String                @id @onCreate(uuid())
+  userId       String
+  amount       Int
+  type         CreditTransactionType
+  generationId String?
+  expiresAt    DateTime?
+  createdAt    DateTime              @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  generation Generation? @relation(fields: [generationId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+}
+
+model Chat {
+  id              String   @id @onCreate(uuid())
+  userId          String
+  orgId           String?
+  title           String
+  rootAssetId     String?
+  selectedAssetId String?
+  headline        String?
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @onCreate(now()) @onUpdate(now())
+
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages      Message[]
+  assets        Asset[]
+  rootAsset     Asset?    @relation("ChatRootAsset", fields: [rootAssetId], references: [id])
+  selectedAsset Asset?    @relation("ChatSelectedAsset", fields: [selectedAssetId], references: [id])
+
+  @@index([userId])
+  @@index([orgId])
+}
+
+model Message {
+  id             String      @id @onCreate(uuid())
+  chatId         String
+  userId         String?
+  senderName     String?
+  senderImageUrl String?
+  role           MessageRole
+  content        String
+  createdAt      DateTime    @default(now())
+
+  chat        Chat         @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  generations Generation[]
+
+  @@index([chatId])
+  @@index([userId])
+}
+
+model Generation {
+  id             String           @id @onCreate(uuid())
+  userId         String
+  orgId          String?
+  chatId         String
+  messageId      String
+  status         GenerationStatus
+  type           GenerationType
+  cost           Int
+  idempotencyKey String           @unique
+  error          String?
+  createdAt      DateTime         @default(now())
+
+  user               User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chat               Chat                @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  message            Message             @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  assets             Asset[]
+  creditTransactions CreditTransaction[]
+
+  @@index([userId])
+  @@index([orgId])
+  @@index([chatId])
+  @@index([messageId])
+}
+
+model Asset {
+  id           String   @id @onCreate(uuid())
+  userId       String
+  orgId        String?
+  chatId       String
+  generationId String?
+  parentId     String?
+  cloudinaryId String
+  url          String
+  width        Int
+  height       Int
+  metadata     Json?
+  createdAt    DateTime @default(now())
+
+  user       User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  chat       Chat        @relation(fields: [chatId], references: [id], onDelete: Cascade)
+  generation Generation? @relation(fields: [generationId], references: [id], onDelete: SetNull)
+  parent     Asset?      @relation("AssetLineage", fields: [parentId], references: [id])
+  children   Asset[]     @relation("AssetLineage")
+
+  rootOfChat     Chat[] @relation("ChatRootAsset")
+  selectedOfChat Chat[] @relation("ChatSelectedAsset")
+
+  @@index([userId])
+  @@index([orgId])
+  @@index([chatId])
+  @@index([generationId])
+  @@index([parentId])
+}

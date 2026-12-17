@@ -1,0 +1,554 @@
+[
+  {
+    "id": "column.public.Asset.orgId",
+    "label": "Add column \"orgId\" to \"Asset\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "orgId",
+        "table": "Asset"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"orgId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Asset",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"orgId\" on \"Asset\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"orgId\"",
+        "sql": "ALTER TABLE \"public\".\"Asset\" ADD COLUMN \"orgId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"orgId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Asset",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"orgId\" on \"Asset\""
+        }
+      },
+      {
+        "description": "verify column \"orgId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Asset",
+          "orgId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Chat.orgId",
+    "label": "Add column \"orgId\" to \"Chat\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "orgId",
+        "table": "Chat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"orgId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Chat",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"orgId\" on \"Chat\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"orgId\"",
+        "sql": "ALTER TABLE \"public\".\"Chat\" ADD COLUMN \"orgId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"orgId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Chat",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"orgId\" on \"Chat\""
+        }
+      },
+      {
+        "description": "verify column \"orgId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Chat",
+          "orgId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Generation.orgId",
+    "label": "Add column \"orgId\" to \"Generation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "orgId",
+        "table": "Generation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"orgId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Generation",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"orgId\" on \"Generation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"orgId\"",
+        "sql": "ALTER TABLE \"public\".\"Generation\" ADD COLUMN \"orgId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"orgId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Generation",
+          "orgId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"orgId\" on \"Generation\""
+        }
+      },
+      {
+        "description": "verify column \"orgId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Generation",
+          "orgId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Message.senderImageUrl",
+    "label": "Add column \"senderImageUrl\" to \"Message\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "senderImageUrl",
+        "table": "Message"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"senderImageUrl\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderImageUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"senderImageUrl\" on \"Message\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"senderImageUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Message\" ADD COLUMN \"senderImageUrl\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"senderImageUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderImageUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"senderImageUrl\" on \"Message\""
+        }
+      },
+      {
+        "description": "verify column \"senderImageUrl\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderImageUrl",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Message.senderName",
+    "label": "Add column \"senderName\" to \"Message\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "senderName",
+        "table": "Message"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"senderName\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderName"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"senderName\" on \"Message\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"senderName\"",
+        "sql": "ALTER TABLE \"public\".\"Message\" ADD COLUMN \"senderName\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"senderName\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderName"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"senderName\" on \"Message\""
+        }
+      },
+      {
+        "description": "verify column \"senderName\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "senderName",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "column.public.Message.userId",
+    "label": "Add column \"userId\" to \"Message\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "userId",
+        "table": "Message"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"userId\" is missing",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "userId"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"userId\" on \"Message\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add column \"userId\"",
+        "sql": "ALTER TABLE \"public\".\"Message\" ADD COLUMN \"userId\" text"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"userId\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "userId"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"userId\" on \"Message\""
+        }
+      },
+      {
+        "description": "verify column \"userId\" has type \"text\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Message",
+          "userId",
+          "text"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Asset.Asset_orgId_idx_c5e5aabe",
+    "label": "Create index \"Asset_orgId_idx_c5e5aabe\" on \"Asset\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Asset_orgId_idx_c5e5aabe",
+        "table": "Asset"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Asset_orgId_idx_c5e5aabe\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Asset_orgId_idx_c5e5aabe\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Asset_orgId_idx_c5e5aabe\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Asset_orgId_idx_c5e5aabe\"",
+        "sql": "CREATE INDEX \"Asset_orgId_idx_c5e5aabe\" ON \"public\".\"Asset\" (\"orgId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Asset_orgId_idx_c5e5aabe\" exists on \"Asset\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Asset_orgId_idx_c5e5aabe\"",
+          "i",
+          "I",
+          "\"public\".\"Asset\"",
+          "btree",
+          "[\"orgId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Chat.Chat_orgId_idx_c5e5aabe",
+    "label": "Create index \"Chat_orgId_idx_c5e5aabe\" on \"Chat\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Chat_orgId_idx_c5e5aabe",
+        "table": "Chat"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Chat_orgId_idx_c5e5aabe\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Chat_orgId_idx_c5e5aabe\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Chat_orgId_idx_c5e5aabe\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Chat_orgId_idx_c5e5aabe\"",
+        "sql": "CREATE INDEX \"Chat_orgId_idx_c5e5aabe\" ON \"public\".\"Chat\" (\"orgId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Chat_orgId_idx_c5e5aabe\" exists on \"Chat\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Chat_orgId_idx_c5e5aabe\"",
+          "i",
+          "I",
+          "\"public\".\"Chat\"",
+          "btree",
+          "[\"orgId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Generation.Generation_orgId_idx_c5e5aabe",
+    "label": "Create index \"Generation_orgId_idx_c5e5aabe\" on \"Generation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Generation_orgId_idx_c5e5aabe",
+        "table": "Generation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Generation_orgId_idx_c5e5aabe\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Generation_orgId_idx_c5e5aabe\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Generation_orgId_idx_c5e5aabe\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Generation_orgId_idx_c5e5aabe\"",
+        "sql": "CREATE INDEX \"Generation_orgId_idx_c5e5aabe\" ON \"public\".\"Generation\" (\"orgId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Generation_orgId_idx_c5e5aabe\" exists on \"Generation\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Generation_orgId_idx_c5e5aabe\"",
+          "i",
+          "I",
+          "\"public\".\"Generation\"",
+          "btree",
+          "[\"orgId\"]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.Message.Message_userId_idx_a489d58a",
+    "label": "Create index \"Message_userId_idx_a489d58a\" on \"Message\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "Message_userId_idx_a489d58a",
+        "table": "Message"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"Message_userId_idx_a489d58a\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"Message_userId_idx_a489d58a\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"Message_userId_idx_a489d58a\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"Message_userId_idx_a489d58a\"",
+        "sql": "CREATE INDEX \"Message_userId_idx_a489d58a\" ON \"public\".\"Message\" (\"userId\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"Message_userId_idx_a489d58a\" exists on \"Message\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND NOT (\"i\".\"indisunique\") AND \"m\".\"amname\" = $5 AND (\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"Message_userId_idx_a489d58a\"",
+          "i",
+          "I",
+          "\"public\".\"Message\"",
+          "btree",
+          "[\"userId\"]"
+        ]
+      }
+    ]
+  }
+]

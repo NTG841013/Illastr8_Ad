@@ -16,8 +16,8 @@ const NavItem = React.forwardRef<HTMLDivElement, NavItemProps>(
         className={cn(
           "group flex items-center gap-3 px-4 py-2 rounded-full border-2 transition-all cursor-pointer font-bold text-sm",
           active
-            ? "bg-lime text-ink border-ink shadow-glow-lime"
-            : "border-ink text-ink/40 hover:text-ink hover:bg-ink/5",
+            ? "bg-lime text-ink border-pink/30 shadow-glow-lime"
+            : "border-pink/30 text-ink/40 hover:text-ink hover:bg-ink/5",
           className
         )}
         {...props}
