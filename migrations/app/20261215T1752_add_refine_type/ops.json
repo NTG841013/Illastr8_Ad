@@ -1,0 +1,99 @@
+[
+  {
+    "id": "dropCheckConstraint.Generation.Generation_type_check_ce055792",
+    "label": "Drop check constraint \"Generation_type_check_ce055792\" on \"Generation\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "Generation_type_check_ce055792",
+        "table": "Generation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Generation_type_check_ce055792\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Generation_type_check_ce055792",
+          "public",
+          "\"public\".\"Generation\""
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "constraint \"Generation_type_check_ce055792\" on \"Generation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "drop check constraint \"Generation_type_check_ce055792\"",
+        "sql": "ALTER TABLE \"public\".\"Generation\" DROP CONSTRAINT \"Generation_type_check_ce055792\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify constraint \"Generation_type_check_ce055792\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Generation_type_check_ce055792",
+          "public",
+          "\"public\".\"Generation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Generation_type_check_ce055792\" on \"Generation\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "checkConstraint.Generation.Generation_type_check_16be5509",
+    "label": "Add check constraint \"Generation_type_check_16be5509\" on \"Generation\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "checkConstraint",
+        "name": "Generation_type_check_16be5509",
+        "table": "Generation"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure constraint \"Generation_type_check_16be5509\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3))) AS \"result\"",
+        "params": [
+          "Generation_type_check_16be5509",
+          "public",
+          "\"public\".\"Generation\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "constraint \"Generation_type_check_16be5509\" on \"Generation\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "add check constraint \"Generation_type_check_16be5509\"",
+        "sql": "ALTER TABLE \"public\".\"Generation\" ADD CONSTRAINT \"Generation_type_check_16be5509\" CHECK (\"type\" IN ('generate', 'refine', 'edit', 'fill'))"
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify check constraint \"Generation_type_check_16be5509\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_constraint\" AS \"c\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"connamespace\" WHERE (\"c\".\"conname\" = $1 AND \"n\".\"nspname\" = $2 AND \"c\".\"conrelid\" = to_regclass($3) AND \"c\".\"contype\" = $4)) AS \"result\"",
+        "params": [
+          "Generation_type_check_16be5509",
+          "public",
+          "\"public\".\"Generation\"",
+          "c"
+        ]
+      }
+    ]
+  }
+]

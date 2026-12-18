@@ -10,7 +10,7 @@ const buttonVariants = cva(
       variant: {
         primary: "bg-ink text-chalk hover:bg-ink/90",
         action: "bg-lime text-ink hover:bg-lime/90 shadow-glow-lime",
-        secondary: "bg-transparent border-ink text-ink hover:bg-ink/5",
+        secondary: "bg-transparent border-pink/30 text-ink hover:bg-ink/5",
         ghost: "bg-pink/20 text-ink hover:bg-pink/30",
         link: "text-ink underline-offset-4 hover:underline",
       },

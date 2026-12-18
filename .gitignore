@@ -47,5 +47,9 @@ next-env.d.ts
 .codestudio/
 .cortex/
 .crush/
+.cursor/
 .devin/
 .idea/
+node_modules/
+dist/
+.env
